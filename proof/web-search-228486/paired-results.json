@@ -1,0 +1,998 @@
+{
+  "commit": "e8682dc8c25861692fb5869e2ac2334e0f0f3069",
+  "sha256": "a93382c022c0bcbfeee925f36b961d558313a7508ea97b23e3fe1b36e213cf1f",
+  "control": {
+    "key": "runtime-f1iqYraS.mjs",
+    "before": "f0d2c44a57359d15ab64b2ae4c5ae775c98f142e92c996f02cfc78ab01ea13cc",
+    "after": "23276bc9ab39985794c528c609e272d45bf41801f6b725e2b2182b2af9355da5"
+  },
+  "order": [
+    "01-a",
+    "01-b",
+    "02-b",
+    "02-a",
+    "03-a",
+    "03-b",
+    "04-b",
+    "04-a",
+    "05-a",
+    "05-b"
+  ],
+  "scope": "A: same-build sync execution control, B: unchanged package. Five serial runs per arm. Nearest-rank p95 of five is the maximum. Host CPU includes Gateway activity.",
+  "pairs": [
+    {
+      "pair": "01",
+      "order": "AB",
+      "aCold": 3986,
+      "bCold": 3312,
+      "deltaPct": -16.9,
+      "aWarm": 27,
+      "bWarm": 22,
+      "aHttp": 1963.2,
+      "bHttp": 185.1,
+      "aWs": 1969.4,
+      "bWs": 190.6
+    },
+    {
+      "pair": "02",
+      "order": "BA",
+      "aCold": 3926,
+      "bCold": 3194,
+      "deltaPct": -18.6,
+      "aWarm": 26,
+      "bWarm": 21,
+      "aHttp": 1916.3,
+      "bHttp": 181.3,
+      "aWs": 1921.3,
+      "bWs": 184.2
+    },
+    {
+      "pair": "03",
+      "order": "AB",
+      "aCold": 3931,
+      "bCold": 4435,
+      "deltaPct": 12.8,
+      "aWarm": 29,
+      "bWarm": 28,
+      "aHttp": 2412.6,
+      "bHttp": 266.2,
+      "aWs": 2421.2,
+      "bWs": 272
+    },
+    {
+      "pair": "04",
+      "order": "BA",
+      "aCold": 4056,
+      "bCold": 4160,
+      "deltaPct": 2.6,
+      "aWarm": 30,
+      "bWarm": 29,
+      "aHttp": 2424.4,
+      "bHttp": 265.6,
+      "aWs": 2436,
+      "bWs": 268.4
+    },
+    {
+      "pair": "05",
+      "order": "AB",
+      "aCold": 3831,
+      "bCold": 3211,
+      "deltaPct": -16.2,
+      "aWarm": 27,
+      "bWarm": 22,
+      "aHttp": 1853.1,
+      "bHttp": 164.1,
+      "aWs": 1859.5,
+      "bWs": 166.6
+    }
+  ],
+  "comparison": [
+    {
+      "metric": "coldMs",
+      "aMedian": 3931,
+      "bMedian": 3312,
+      "medianPct": -15.7,
+      "aP95": 4056,
+      "bP95": 4435,
+      "p95Pct": 9.3
+    },
+    {
+      "metric": "warmMs",
+      "aMedian": 27,
+      "bMedian": 22,
+      "medianPct": -18.5,
+      "aP95": 30,
+      "bP95": 29,
+      "p95Pct": -3.3
+    },
+    {
+      "metric": "httpPeakMs",
+      "aMedian": 1963.2,
+      "bMedian": 185.1,
+      "medianPct": -90.6,
+      "aP95": 2424.4,
+      "bP95": 266.2,
+      "p95Pct": -89
+    },
+    {
+      "metric": "wsPeakMs",
+      "aMedian": 1969.4,
+      "bMedian": 190.6,
+      "medianPct": -90.3,
+      "aP95": 2436,
+      "bP95": 272,
+      "p95Pct": -88.8
+    },
+    {
+      "metric": "httpP95Ms",
+      "aMedian": 1785.1,
+      "bMedian": 63.4,
+      "medianPct": -96.4,
+      "aP95": 2258.2,
+      "bP95": 109.8,
+      "p95Pct": -95.1
+    },
+    {
+      "metric": "wsP95Ms",
+      "aMedian": 1790.4,
+      "bMedian": 65.9,
+      "medianPct": -96.3,
+      "aP95": 2269.4,
+      "bP95": 110.8,
+      "p95Pct": -95.1
+    }
+  ],
+  "warnings": [
+    "Slower: coldMs p95 +9.3%"
+  ],
+  "aggregates": {
+    "sync-control": {
+      "coldMs": {
+        "n": 5,
+        "min": 3831,
+        "median": 3931,
+        "p95": 4056,
+        "max": 4056
+      },
+      "warmMs": {
+        "n": 5,
+        "min": 26,
+        "median": 27,
+        "p95": 30,
+        "max": 30
+      },
+      "httpPeakMs": {
+        "n": 5,
+        "min": 1853.1,
+        "median": 1963.2,
+        "p95": 2424.4,
+        "max": 2424.4
+      },
+      "wsPeakMs": {
+        "n": 5,
+        "min": 1859.5,
+        "median": 1969.4,
+        "p95": 2436,
+        "max": 2436
+      },
+      "httpP95Ms": {
+        "n": 5,
+        "min": 1665.9,
+        "median": 1785.1,
+        "p95": 2258.2,
+        "max": 2258.2
+      },
+      "wsP95Ms": {
+        "n": 5,
+        "min": 1671.4,
+        "median": 1790.4,
+        "p95": 2269.4,
+        "max": 2269.4
+      },
+      "probeCount": 1988,
+      "workerCount": 0,
+      "hostCpuPct": {
+        "n": 5,
+        "min": 16.4,
+        "median": 21.5,
+        "p95": 25.3,
+        "max": 25.3
+      }
+    },
+    "stock": {
+      "coldMs": {
+        "n": 5,
+        "min": 3194,
+        "median": 3312,
+        "p95": 4435,
+        "max": 4435
+      },
+      "warmMs": {
+        "n": 5,
+        "min": 21,
+        "median": 22,
+        "p95": 29,
+        "max": 29
+      },
+      "httpPeakMs": {
+        "n": 5,
+        "min": 164.1,
+        "median": 185.1,
+        "p95": 266.2,
+        "max": 266.2
+      },
+      "wsPeakMs": {
+        "n": 5,
+        "min": 166.6,
+        "median": 190.6,
+        "p95": 272,
+        "max": 272
+      },
+      "httpP95Ms": {
+        "n": 5,
+        "min": 45,
+        "median": 63.4,
+        "p95": 109.8,
+        "max": 109.8
+      },
+      "wsP95Ms": {
+        "n": 5,
+        "min": 45.5,
+        "median": 65.9,
+        "p95": 110.8,
+        "max": 110.8
+      },
+      "probeCount": 1888,
+      "workerCount": 5,
+      "hostCpuPct": {
+        "n": 5,
+        "min": 16.6,
+        "median": 17.7,
+        "p95": 22.5,
+        "max": 22.5
+      }
+    }
+  },
+  "runs": [
+    {
+      "id": "01-a",
+      "variant": "sync-control",
+      "metrics": {
+        "coldMs": 3986,
+        "warmMs": 27,
+        "httpPeakMs": 1963.2,
+        "wsPeakMs": 1969.4,
+        "httpP95Ms": 1785.1,
+        "wsP95Ms": 1790.4
+      },
+      "worker": {
+        "count": 0,
+        "runMs": null
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 197,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1690.1,
+            "max": 1963.2
+          },
+          "ws": {
+            "count": 197,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1694.1,
+            "max": 1969.4
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 128,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1785.1,
+            "max": 1963.2
+          },
+          "ws": {
+            "count": 128,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1790.4,
+            "max": 1969.4
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.9,
+            "max": 0.9
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.9,
+            "max": 0.9
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 7,
+        "min": 17,
+        "median": 24.4,
+        "p95": 31.9,
+        "max": 31.9
+      }
+    },
+    {
+      "id": "01-b",
+      "variant": "stock",
+      "metrics": {
+        "coldMs": 3312,
+        "warmMs": 22,
+        "httpPeakMs": 185.1,
+        "wsPeakMs": 190.6,
+        "httpP95Ms": 63.4,
+        "wsP95Ms": 65.9
+      },
+      "worker": {
+        "count": 1,
+        "runMs": 1912,
+        "httpInside": 60,
+        "wsInside": 60
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 176,
+            "fail": 0,
+            "miss": 0,
+            "p95": 30.5,
+            "max": 185.1
+          },
+          "ws": {
+            "count": 176,
+            "fail": 0,
+            "miss": 0,
+            "p95": 39.3,
+            "max": 190.6
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 106,
+            "fail": 0,
+            "miss": 0,
+            "p95": 63.4,
+            "max": 185.1
+          },
+          "ws": {
+            "count": 106,
+            "fail": 0,
+            "miss": 0,
+            "p95": 65.9,
+            "max": 190.6
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 0,
+            "fail": 0,
+            "miss": 0,
+            "p95": null,
+            "max": null
+          },
+          "ws": {
+            "count": 0,
+            "fail": 0,
+            "miss": 0,
+            "p95": null,
+            "max": null
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 6,
+        "min": 18.5,
+        "median": 22.5,
+        "p95": 28.5,
+        "max": 28.5
+      }
+    },
+    {
+      "id": "02-b",
+      "variant": "stock",
+      "metrics": {
+        "coldMs": 3194,
+        "warmMs": 21,
+        "httpPeakMs": 181.3,
+        "wsPeakMs": 184.2,
+        "httpP95Ms": 61.8,
+        "wsP95Ms": 62.2
+      },
+      "worker": {
+        "count": 1,
+        "runMs": 1813.9,
+        "httpInside": 58,
+        "wsInside": 58
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 176,
+            "fail": 0,
+            "miss": 0,
+            "p95": 28,
+            "max": 181.3
+          },
+          "ws": {
+            "count": 176,
+            "fail": 0,
+            "miss": 0,
+            "p95": 28.2,
+            "max": 184.2
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 104,
+            "fail": 0,
+            "miss": 0,
+            "p95": 61.8,
+            "max": 181.3
+          },
+          "ws": {
+            "count": 104,
+            "fail": 0,
+            "miss": 0,
+            "p95": 62.2,
+            "max": 184.2
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 7,
+        "min": 11.8,
+        "median": 17.2,
+        "p95": 22.3,
+        "max": 22.3
+      }
+    },
+    {
+      "id": "02-a",
+      "variant": "sync-control",
+      "metrics": {
+        "coldMs": 3926,
+        "warmMs": 26,
+        "httpPeakMs": 1916.3,
+        "wsPeakMs": 1921.3,
+        "httpP95Ms": 1732.1,
+        "wsP95Ms": 1736.9
+      },
+      "worker": {
+        "count": 0,
+        "runMs": null
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 196,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1648.8,
+            "max": 1916.3
+          },
+          "ws": {
+            "count": 196,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1652.5,
+            "max": 1921.3
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 127,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1732.1,
+            "max": 1916.3
+          },
+          "ws": {
+            "count": 127,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1736.9,
+            "max": 1921.3
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1.1,
+            "max": 1.1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.6,
+            "max": 0.6
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 8,
+        "min": 12.7,
+        "median": 21.5,
+        "p95": 31.6,
+        "max": 31.6
+      }
+    },
+    {
+      "id": "03-a",
+      "variant": "sync-control",
+      "metrics": {
+        "coldMs": 3931,
+        "warmMs": 29,
+        "httpPeakMs": 2412.6,
+        "wsPeakMs": 2421.2,
+        "httpP95Ms": 2223.6,
+        "wsP95Ms": 2231.9
+      },
+      "worker": {
+        "count": 0,
+        "runMs": null
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 203,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2094.3,
+            "max": 2412.6
+          },
+          "ws": {
+            "count": 203,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2101.4,
+            "max": 2421.2
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 131,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2223.6,
+            "max": 2412.6
+          },
+          "ws": {
+            "count": 131,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2231.9,
+            "max": 2421.2
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1.3,
+            "max": 1.3
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.7,
+            "max": 0.7
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 8,
+        "min": 16.7,
+        "median": 19.9,
+        "p95": 22.7,
+        "max": 22.7
+      }
+    },
+    {
+      "id": "03-b",
+      "variant": "stock",
+      "metrics": {
+        "coldMs": 4435,
+        "warmMs": 28,
+        "httpPeakMs": 266.2,
+        "wsPeakMs": 272,
+        "httpP95Ms": 81.8,
+        "wsP95Ms": 82.6
+      },
+      "worker": {
+        "count": 1,
+        "runMs": 2568.6,
+        "httpInside": 82,
+        "wsInside": 82
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 213,
+            "fail": 0,
+            "miss": 0,
+            "p95": 46.8,
+            "max": 266.2
+          },
+          "ws": {
+            "count": 213,
+            "fail": 0,
+            "miss": 0,
+            "p95": 47.7,
+            "max": 272
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 142,
+            "fail": 0,
+            "miss": 0,
+            "p95": 81.8,
+            "max": 266.2
+          },
+          "ws": {
+            "count": 142,
+            "fail": 0,
+            "miss": 0,
+            "p95": 82.6,
+            "max": 272
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1.1,
+            "max": 1.1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.5,
+            "max": 0.5
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 9,
+        "min": 12.1,
+        "median": 19.5,
+        "p95": 31,
+        "max": 31
+      }
+    },
+    {
+      "id": "04-b",
+      "variant": "stock",
+      "metrics": {
+        "coldMs": 4160,
+        "warmMs": 29,
+        "httpPeakMs": 265.6,
+        "wsPeakMs": 268.4,
+        "httpP95Ms": 109.8,
+        "wsP95Ms": 110.8
+      },
+      "worker": {
+        "count": 1,
+        "runMs": 2406.6,
+        "httpInside": 78,
+        "wsInside": 78
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 207,
+            "fail": 0,
+            "miss": 0,
+            "p95": 48.4,
+            "max": 265.6
+          },
+          "ws": {
+            "count": 207,
+            "fail": 0,
+            "miss": 0,
+            "p95": 49,
+            "max": 268.4
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 135,
+            "fail": 0,
+            "miss": 0,
+            "p95": 109.8,
+            "max": 265.6
+          },
+          "ws": {
+            "count": 135,
+            "fail": 0,
+            "miss": 0,
+            "p95": 110.8,
+            "max": 268.4
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.6,
+            "max": 0.6
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 8,
+        "min": 14.3,
+        "median": 17.7,
+        "p95": 23.3,
+        "max": 23.3
+      }
+    },
+    {
+      "id": "04-a",
+      "variant": "sync-control",
+      "metrics": {
+        "coldMs": 4056,
+        "warmMs": 30,
+        "httpPeakMs": 2424.4,
+        "wsPeakMs": 2436,
+        "httpP95Ms": 2258.2,
+        "wsP95Ms": 2269.4
+      },
+      "worker": {
+        "count": 0,
+        "runMs": null
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 202,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2123.6,
+            "max": 2424.4
+          },
+          "ws": {
+            "count": 202,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2132.3,
+            "max": 2436
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 132,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2258.2,
+            "max": 2424.4
+          },
+          "ws": {
+            "count": 132,
+            "fail": 0,
+            "miss": 0,
+            "p95": 2269.4,
+            "max": 2436
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1.5,
+            "max": 1.5
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.8,
+            "max": 0.8
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 8,
+        "min": 18.8,
+        "median": 25.3,
+        "p95": 33.1,
+        "max": 33.1
+      }
+    },
+    {
+      "id": "05-a",
+      "variant": "sync-control",
+      "metrics": {
+        "coldMs": 3831,
+        "warmMs": 27,
+        "httpPeakMs": 1853.1,
+        "wsPeakMs": 1859.5,
+        "httpP95Ms": 1665.9,
+        "wsP95Ms": 1671.4
+      },
+      "worker": {
+        "count": 0,
+        "runMs": null
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 196,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1577.2,
+            "max": 1853.1
+          },
+          "ws": {
+            "count": 196,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1581.4,
+            "max": 1859.5
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 126,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1665.9,
+            "max": 1853.1
+          },
+          "ws": {
+            "count": 126,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1671.4,
+            "max": 1859.5
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.5,
+            "max": 0.5
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 8,
+        "min": 12.4,
+        "median": 16.4,
+        "p95": 23.2,
+        "max": 23.2
+      }
+    },
+    {
+      "id": "05-b",
+      "variant": "stock",
+      "metrics": {
+        "coldMs": 3211,
+        "warmMs": 22,
+        "httpPeakMs": 164.1,
+        "wsPeakMs": 166.6,
+        "httpP95Ms": 45,
+        "wsP95Ms": 45.5
+      },
+      "worker": {
+        "count": 1,
+        "runMs": 1822.2,
+        "httpInside": 58,
+        "wsInside": 58
+      },
+      "probes": {
+        "all": {
+          "http": {
+            "count": 172,
+            "fail": 0,
+            "miss": 0,
+            "p95": 13.8,
+            "max": 164.1
+          },
+          "ws": {
+            "count": 172,
+            "fail": 0,
+            "miss": 0,
+            "p95": 13.9,
+            "max": 166.6
+          }
+        },
+        "cold": {
+          "http": {
+            "count": 103,
+            "fail": 0,
+            "miss": 0,
+            "p95": 45,
+            "max": 164.1
+          },
+          "ws": {
+            "count": 103,
+            "fail": 0,
+            "miss": 0,
+            "p95": 45.5,
+            "max": 166.6
+          }
+        },
+        "warm": {
+          "http": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 1,
+            "max": 1
+          },
+          "ws": {
+            "count": 1,
+            "fail": 0,
+            "miss": 0,
+            "p95": 0.5,
+            "max": 0.5
+          }
+        }
+      },
+      "coldHostCpuPct": {
+        "n": 6,
+        "min": 13.7,
+        "median": 16.6,
+        "p95": 20.8,
+        "max": 20.8
+      }
+    }
+  ]
+}

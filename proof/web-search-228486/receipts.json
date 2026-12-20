@@ -1,0 +1,148 @@
+{
+  "package": {
+    "commit": "e8682dc8c25861692fb5869e2ac2334e0f0f3069",
+    "sha256": "a93382c022c0bcbfeee925f36b961d558313a7508ea97b23e3fe1b36e213cf1f",
+    "version": "2026.12.15",
+    "integrityMatched": true
+  },
+  "notes": {
+    "times": "Milliseconds. Probe p95 and max cover each indicated window. Miss threshold 15000 ms. Phase probes are grouped by request start.",
+    "worker": "Estimated from completion minus duration. Counts include successful probes fully inside with a 10 ms margin at each end. Negative status end offset means before worker completion.",
+    "coverage": "One run per scenario. The status overlap used an offline fixture. The separate route control issued no model requests."
+  },
+  "statusOverlap": {
+    "before": {
+      "commit": "79f52739bf7cbee4ad6972394a9da697aa82c363",
+      "coldPairMs": 4086,
+      "warmMs": 30,
+      "toolOk": 3,
+      "workerMs": 2287.5,
+      "status": {
+        "startAfterWorkerStartMs": 280.5,
+        "endMinusWorkerEndMs": -1984,
+        "ms": 22.4,
+        "result": "UNAVAILABLE"
+      },
+      "beforeWarm": {
+        "available": true,
+        "ms": 5.4
+      },
+      "completedInsideWorker": {
+        "http": 73,
+        "ws": 73
+      },
+      "probes": {
+        "http": {"count": 200, "fail": 0, "miss": 0, "p95": 60.9, "max": 308.7},
+        "ws": {"count": 200, "fail": 0, "miss": 0, "p95": 61, "max": 312.2}
+      }
+    },
+    "candidate": {
+      "coldPairMs": 3174,
+      "warmMs": 22,
+      "toolOk": 3,
+      "workerMs": 1842.8,
+      "status": {
+        "startAfterWorkerStartMs": 686.8,
+        "endMinusWorkerEndMs": 164,
+        "ms": 1319.3,
+        "result": "available"
+      },
+      "beforeWarm": {
+        "available": true,
+        "ms": 3.2
+      },
+      "completedInsideWorker": {
+        "http": 60,
+        "ws": 60
+      },
+      "probes": {
+        "http": {"count": 172, "fail": 0, "miss": 0, "p95": 10.3, "max": 162.9},
+        "ws": {"count": 172, "fail": 0, "miss": 0, "p95": 10.7, "max": 164.1}
+      }
+    }
+  },
+  "live": {
+    "plugin": "@openclaw/parallel-plugin",
+    "version": "2026.12.15",
+    "provider": "parallel-free",
+    "bundledDiscovery": true,
+    "cliExitCodes": {
+      "initial validation": 0,
+      "link": 0,
+      "select": 0,
+      "final validation": 0
+    },
+    "readyMs": 16080,
+    "phases": [
+      {
+        "phase": "cold",
+        "ms": 1565,
+        "http": 200,
+        "domain": "docs.openclaw.ai",
+        "cached": false,
+        "probes": {
+          "http": {"count": 51, "fail": 0, "miss": 0, "p95": 145.4, "max": 198.8},
+          "ws": {"count": 51, "fail": 0, "miss": 0, "p95": 146.8, "max": 202.4}
+        }
+      },
+      {
+        "phase": "warm",
+        "ms": 1263,
+        "http": 200,
+        "domain": "nodejs.org",
+        "cached": false,
+        "probes": {
+          "http": {"count": 42, "fail": 0, "miss": 0, "p95": 1.8, "max": 5.2},
+          "ws": {"count": 42, "fail": 0, "miss": 0, "p95": 1.1, "max": 5.3}
+        }
+      }
+    ],
+    "status": {
+      "ms": 192.5,
+      "providers": 17,
+      "available": true,
+      "pinned": true,
+      "route": "unavailable"
+    },
+    "explicitProviderTest": {
+      "ms": 1171,
+      "uncached": true,
+      "results": 5,
+      "domain": "www.typescriptlang.org"
+    },
+    "probes": {
+      "http": {"count": 208, "fail": 0, "miss": 0, "p95": 10.8, "max": 198.8},
+      "ws": {"count": 208, "fail": 0, "miss": 0, "p95": 8.3, "max": 202.4}
+    }
+  },
+  "routeControl": {
+    "providerAvailableAndPinned": true,
+    "samples": [
+      {
+        "case": "unconfigured",
+        "runtime": "unknown",
+        "kind": "unavailable",
+        "missingCatalogEntry": true,
+        "testable": false
+      },
+      {
+        "case": "undeclaredLocal",
+        "runtime": "unknown",
+        "kind": "unavailable",
+        "missingCatalogEntry": true,
+        "testable": false
+      },
+      {
+        "case": "declaredLocal",
+        "runtime": "openclaw",
+        "kind": "managed",
+        "missingCatalogEntry": false,
+        "testable": true
+      }
+    ]
+  },
+  "allRuns": {
+    "joinedShutdown": true,
+    "temporaryHomeRemoved": true
+  }
+}
