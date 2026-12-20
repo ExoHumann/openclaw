@@ -1,0 +1,84 @@
+name: Web search PR 228486 package
+on:
+  push:
+    branches: [codex/web-search-package-228486]
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'ExoHumann/openclaw'
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      SOURCE_SHA: 79f52739bf7cbee4ad6972394a9da697aa82c363
+      OPENCLAW_LOCAL_CHECK_MODE: full
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - name: Check out exact tested PR source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 79f52739bf7cbee4ad6972394a9da697aa82c363
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.24.0
+      - name: Install pinned package tools
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_SHA) { throw 'Unexpected source revision' }
+          npm install --global pnpm@12.15.0 npm@12.2.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --version
+          pnpm --version
+          npm --version
+      - name: Install locked dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify complete package
+        run: |
+          node scripts/package-openclaw-for-docker.mjs --allow-unreleased-changelog --output-dir .artifacts/pr-test-package --output-name openclaw-pr228486-79f52739b.tgz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install package in an isolated prefix and verify entry point
+        run: |
+          $tarball = (Resolve-Path .artifacts/pr-test-package/openclaw-pr228486-79f52739b.tgz).Path
+          $prefix = Join-Path $env:RUNNER_TEMP 'pr228486-installed'
+          $state = Join-Path $env:RUNNER_TEMP 'pr228486-empty-state'
+          New-Item -ItemType Directory -Path $prefix,$state -Force | Out-Null
+          $env:OPENCLAW_HOME = $state
+          $env:OPENCLAW_STATE_DIR = $state
+          $env:OPENCLAW_CONFIG_PATH = Join-Path $state 'openclaw.json'
+          npm install --prefix $prefix --no-audit --no-fund $tarball
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $entry = Join-Path $prefix 'node_modules/openclaw/openclaw.mjs'
+          node $entry --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $info = Get-Content (Join-Path $prefix 'node_modules/openclaw/dist/build-info.json') -Raw | ConvertFrom-Json
+          if ($info.commit -ne $env:SOURCE_SHA) { throw 'Installed package source does not match tested candidate' }
+          Copy-Item (Join-Path $prefix 'node_modules/openclaw/dist/build-info.json') .artifacts/pr-test-package/build-info.json
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $tarball).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $tarball -Leaf)" | Set-Content .artifacts/pr-test-package/SHA256SUMS.txt
+          @{
+            repository = 'ExoHumann/openclaw'
+            sourceCommit = $env:SOURCE_SHA
+            upstreamMain = 'ea03e5e9e1b32fc8123f43bc054b5e11e0f08d45'
+            workflowCommit = $env:GITHUB_SHA
+            runId = $env:GITHUB_RUN_ID
+            runAttempt = $env:GITHUB_RUN_ATTEMPT
+            node = (node --version)
+            sha256 = $hash
+            installedEntryPointPassed = $true
+            officialRelease = $false
+          } | ConvertTo-Json | Set-Content .artifacts/pr-test-package/provenance.json
+          'Unreleased PR #228486 test package. Check SHA256SUMS.txt and provenance.json before use. Use an isolated test prefix and home.' | Set-Content .artifacts/pr-test-package/TESTING.txt
+      - name: Upload verified installable test package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: openclaw-pr228486-79f52739b-windows
+          path: .artifacts/pr-test-package/
+          if-no-files-found: error
+          retention-days: 7
