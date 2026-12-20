@@ -13,14 +13,14 @@ jobs:
       run:
         shell: pwsh
     env:
-      SOURCE_SHA: 79f52739bf7cbee4ad6972394a9da697aa82c363
+      SOURCE_SHA: e8682dc8c25861692fb5869e2ac2334e0f0f3069
       OPENCLAW_LOCAL_CHECK_MODE: full
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - name: Check out exact tested PR source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 79f52739bf7cbee4ad6972394a9da697aa82c363
+          ref: e8682dc8c25861692fb5869e2ac2334e0f0f3069
           persist-credentials: false
           fetch-depth: 1
       - name: Set up Node
@@ -41,11 +41,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build and verify complete package
         run: |
-          node scripts/package-openclaw-for-docker.mjs --allow-unreleased-changelog --output-dir .artifacts/pr-test-package --output-name openclaw-pr228486-79f52739b.tgz
+          node scripts/package-openclaw-for-docker.mjs --allow-unreleased-changelog --output-dir .artifacts/pr-test-package --output-name openclaw-pr228486-e8682dc8c.tgz
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install package in an isolated prefix and verify entry point
         run: |
-          $tarball = (Resolve-Path .artifacts/pr-test-package/openclaw-pr228486-79f52739b.tgz).Path
+          $tarball = (Resolve-Path .artifacts/pr-test-package/openclaw-pr228486-e8682dc8c.tgz).Path
           $prefix = Join-Path $env:RUNNER_TEMP 'pr228486-installed'
           $state = Join-Path $env:RUNNER_TEMP 'pr228486-empty-state'
           New-Item -ItemType Directory -Path $prefix,$state -Force | Out-Null
@@ -78,7 +78,7 @@ jobs:
       - name: Upload verified installable test package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: openclaw-pr228486-79f52739b-windows
+          name: openclaw-pr228486-e8682dc8c-windows
           path: .artifacts/pr-test-package/
           if-no-files-found: error
           retention-days: 7
