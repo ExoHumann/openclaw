@@ -1,0 +1,47 @@
+name: Web search PR 228486 focused checks
+on:
+  push:
+    branches: [codex/web-search-checks-228486]
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.repository == 'ExoHumann/openclaw'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_SHA: 79f52739bf7cbee4ad6972394a9da697aa82c363
+      OPENCLAW_LOCAL_CHECK: '0'
+      OPENCLAW_VITEST_RUNTIME: node
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - name: Check out the exact draft revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 79f52739bf7cbee4ad6972394a9da697aa82c363
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.24.0
+      - name: Verify the revision and install pinned dependencies
+        id: install
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^)" = "ea03e5e9e1b32fc8123f43bc054b5e11e0f08d45"
+          npm install -g pnpm@12.15.0
+          pnpm install --frozen-lockfile
+          pnpm protocol:validators:prepare
+      - name: Run search, provider lifetime, sandbox and authorization tests
+        run: |
+          pnpm test src/web-search/runtime.test.ts src/plugins/web-provider-runtime-shared.test.ts src/agents/tools/web-search.provider-errors.test.ts src/agents/openclaw-tools.web-search.test.ts src/gateway/server-methods/web-search.authority.test.ts src/web-search/runtime-discovery.test.ts src/web-search/runtime-configuration.test.ts src/plugins/web-provider-capture-lifetime.test.ts src/web-search/runtime-sandbox.test.ts --maxWorkers=2
+      - name: Lint the nine changed files
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node scripts/run-oxlint.mjs --tsconfig config/tsconfig/oxlint.core.json src/web-search/runtime.ts src/plugins/web-provider-runtime-shared.ts src/web-search/runtime.test.ts src/plugins/web-provider-runtime-shared.test.ts src/agents/tools/web-search.provider-errors.test.ts src/agents/openclaw-tools.web-search.test.ts src/gateway/server-methods/web-search.authority.test.ts src/web-search/runtime-discovery.test.ts src/web-search/runtime-configuration.test.ts
+      - name: Type check core
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm tsgo:core
+      - name: Type check affected test graphs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          node scripts/run-tsgo-core-test-shards.mjs --changed-paths-json '["src/web-search/runtime.test.ts","src/plugins/web-provider-runtime-shared.test.ts","src/agents/tools/web-search.provider-errors.test.ts","src/agents/openclaw-tools.web-search.test.ts","src/gateway/server-methods/web-search.authority.test.ts","src/web-search/runtime-discovery.test.ts","src/web-search/runtime-configuration.test.ts"]' --concurrency 1
